@@ -1,0 +1,96 @@
+\chapter{Literature Review}
+\label{sec:literature_review}
+
+The rapid evolution of Human Activity Recognition (HAR) has been driven by the convergence of high-frequency sensing technologies and increasingly sophisticated machine learning methods. As HAR systems move from controlled laboratory environments to real-world domestic and assistive scenarios, such as rehabilitation and Human-Robot Interaction (HRI), research attention has progressively shifted from pure classification accuracy toward a more complex trade-off involving information richness, user privacy, robustness, and system latency.
+
+This chapter reviews the state-of-the-art in sensor-based activity recognition with a particular focus on assistive and anticipatory applications. First, different sensing modalities are analyzed, highlighting the limitations of wearable and vision-based systems and motivating the adoption of kinetic sensing through Force Plates. Subsequently, classical machine learning, ensemble, and deep learning approaches are reviewed, emphasizing their suitability for real-time and low-latency robotic assistance. Finally, the main research gaps are identified, providing the rationale for the proposed system.
+
+\section{Human Activity Recognition: Sensor Modalities and Signal Processing}
+\label{sec:har_sensors}
+
+Human Activity Recognition (HAR) is a fundamental component of modern assistive technologies. According to Ku Nurhanim et al.~\cite{ku2018har}, HAR applications have experienced rapid growth in healthcare, rehabilitation, and wellness monitoring, where the recognition of Activities of Daily Living (ADLs) is essential for evaluating user autonomy and well-being. The effectiveness and usability of HAR systems, however, strongly depend on the adopted sensing modality.
+
+\subsection{Wearable and Pervasive Sensors}
+\label{subsec:wearable_sensors}
+
+The majority of early and contemporary HAR systems rely on wearable sensors and smartphones. Comprehensive surveys by Bulling et al.~\cite{bulling2014tutorial} and Lara and Labrador~\cite{lara2012survey} established inertial sensors—accelerometers, gyroscopes, and magnetometers—as the dominant solution for capturing human motion. Kwapisz et al.~\cite{kwapisz2010activity} demonstrated that smartphone-embedded accelerometers can reliably classify common activities such as walking, sitting, and stair climbing.
+
+Despite their high recognition accuracy, wearable-based systems present several limitations:
+
+\begin{itemize}
+    \item \textbf{Physical intrusiveness:} Wearable devices require attachment to specific body segments, which may cause discomfort and irritation during long-term use~\cite{patel2012review}.
+    \item \textbf{User compliance and maintenance:} Battery recharging and correct placement significantly affect data continuity, particularly for elderly or cognitively impaired users.
+    \item \textbf{Behavioral alteration:} The awareness of being monitored through visible devices may modify natural behavior, reducing ecological validity.
+\end{itemize}
+
+These drawbacks limit the suitability of wearable sensors for continuous and unobtrusive home monitoring.
+
+\subsection{Ambient and Vision-Based Sensing}
+\label{subsec:ambient_sensing}
+
+To address the intrusiveness of wearables, Ambient Assisted Living (AAL) approaches have been proposed. Suryadevara and Mukhopadhyay~\cite{suryadevara2012aal} explored the use of binary ambient sensors, such as passive infrared detectors and contact switches, to monitor user activity without direct interaction. While these systems preserve privacy and comfort, they provide sparse and low-information signals, unsuitable for detailed biomechanical or intention analysis.
+
+Vision-based systems, particularly depth cameras, offer richer information. Shotton et al.~\cite{shotton2011kinect} demonstrated real-time human pose recognition using depth images. However, camera-based approaches raise severe privacy concerns and require unobstructed line-of-sight, making them impractical in private domestic environments such as bathrooms and bedrooms.
+
+\subsection{Force Plates as an Unobtrusive Kinetic Alternative}
+\label{subsec:force_plate}
+
+Force Plates (FPs) provide a compelling alternative by enabling unobtrusive acquisition of high-fidelity kinetic data. Traditionally confined to laboratory environments, recent technological advances have made Force Plates suitable for long-term deployment in smart homes.
+
+The advantages of Force Plate-based HAR include:
+
+\begin{itemize}
+    \item \textbf{Total unobtrusiveness:} Once embedded in the floor, Force Plates are invisible to the user, enabling natural and unconditioned behavior~\cite{suryadevara2012aal}.
+    \item \textbf{Rich biomechanical information:} Center of Pressure (CoP) trajectories and Ground Reaction Forces (GRFs) are strongly correlated with balance, fatigue, and movement intention~\cite{jiang2021cop}.
+    \item \textbf{Low maintenance and reliability:} The absence of wearable electronics eliminates battery-related failures.
+    \item \textbf{Privacy preservation:} Kinetic data provide anonymous signatures without capturing identifiable visual information.
+\end{itemize}
+
+\subsection{Signal Processing and Feature Extraction}
+\label{subsec:signal_processing}
+
+Regardless of the sensing modality, HAR systems require structured signal processing pipelines. Krishnan and Cook~\cite{krishnan2014streaming} proposed the sliding window approach as a standard solution for processing continuous sensor streams and handling temporal overlaps between activities.
+
+For kinetic data, preprocessing typically includes low-pass filtering to mitigate sensor noise. Feature extraction—such as CoP velocity, variance, and frequency-domain descriptors—translates raw force signals into meaningful biomechanical representations of human intent.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/chapter2/wearable_vs_ambient.png}
+    \caption{Comparison between wearable and ambient sensing modalities for human activity recognition. Wearable systems based on body-worn Inertial Measurement Units (IMUs) require precise sensor placement, battery management, and user compliance, potentially affecting comfort and natural movement. In contrast, ambient sensing approaches, such as force plate-based systems, enable unobtrusive acquisition of high-fidelity kinetic data without physically constraining the user. Adapted from~\cite{patel2012review,lara2012survey}.}
+    \label{fig:wearable_vs_ambient}
+\end{figure}
+
+
+\section{Machine Learning Approaches for HAR}
+\label{sec:ml_approaches}
+
+The choice of a classification algorithm determines the balance between recognition accuracy, robustness, and computational efficiency.
+
+\subsection{Classical Machine Learning Methods}
+\label{subsec:classical_ml}
+
+Early HAR systems favored lightweight models suitable for resource-constrained devices. Instance-based learning methods such as k-Nearest Neighbor were introduced by Aha et al.~\cite{aha1991instance}, but their high memory usage and slow inference limit real-time applicability. Ravi et al.~\cite{ravi2005activity} demonstrated that statistical classifiers such as Naive Bayes and Multilayer Perceptrons can recognize basic activities from accelerometer data. Support Vector Machines (SVMs) later became a benchmark due to their strong performance in high-dimensional feature spaces~\cite{anguita2012har}, although they require careful feature scaling and incur significant computational cost.
+
+\subsection{Ensemble Learning}
+\label{subsec:ensemble_learning}
+
+Ensemble methods combine multiple weak learners to improve robustness and generalization. Breiman~\cite{breiman1996bagging} introduced Bagging to reduce variance, while Freund and Schapire~\cite{freund1996boosting} proposed AdaBoost to address bias. In the context of HAR, advanced ensembles such as Rotation Forest have demonstrated improved stability when dealing with noisy sensor data~\cite{mohamed2014rotation}.
+
+\subsection{Random Forest for Real-Time HAR}
+\label{subsec:random_forest}
+
+Random Forest (RF) emerges as a particularly suitable solution for real-time and anticipatory systems. Dey et al.~\cite{dey2019rf} showed that RF achieves high accuracy with low computational overhead, does not require strict feature normalization, and performs well in data-constrained scenarios. These properties make Random Forest especially suitable for real-time robotic control, where low latency and stability are critical.
+
+\section{Deep Learning Approaches}
+\label{sec:deep_learning}
+
+Deep Learning (DL) methods have significantly advanced HAR by enabling automatic feature extraction from raw sensor data. Jiang and Yin~\cite{jiang2015cnn} and Ignatov~\cite{ignatov2018cnn} demonstrated that Convolutional Neural Networks (CNNs) outperform traditional classifiers in activity recognition tasks. To capture temporal dependencies, Ordoñez and Roggen~\cite{ordonez2016deepconv} introduced hybrid CNN–LSTM architectures, later validated by Liu et al.~\cite{liu2020lstm} for kinetic sensing applications.
+
+Despite their accuracy, DL models require large labeled datasets and substantial computational resources, which limits their applicability in low-latency assistive systems.
+
+\section{Research Gap and Contribution}
+\label{sec:research_gap}
+
+The literature reveals a gap between high-accuracy HAR methods and their deployment in real-time, non-intrusive assistive robotics. Wearable and vision-based systems compromise comfort or privacy, while deep learning approaches often fail to meet latency constraints.
+
+This thesis addresses these gaps by proposing an anticipatory, context-aware assistance system based on Force Plate sensing and Random Forest classification, enabling privacy-preserving, low-latency, and biomechanically informed Human-Robot Interaction.
